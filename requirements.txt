@@ -1,0 +1,7 @@
+numpy
+torch
+matplotlib
+seaborn
+scikit-learn
+scipy
+pandas

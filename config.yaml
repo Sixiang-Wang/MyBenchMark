@@ -1,0 +1,42 @@
+data:
+  #input_path: "MyBenchMark/data/gold/XAU_4h_data.csv"
+  input_path: "MyBenchMark/data/exchange/exchange_rate.txt"
+  seq_length: null
+  valid_ratio: 0.1
+  do_normalization: true
+  dataset_name: "exchange"
+  #dataset_name: "XAU_4h"
+  output_dir: null
+  skip_columns: [0]  # 是否跳过某些列? (如第0列为时间戳, 可设置为[0])
+  has_header: false  # 有无表头? 仅针对csv和txt格式
+model:
+  name: "timeVAE"
+
+generation:
+  #output_path: "MyBenchMark/outputs/gen_data/timeVAE_XAU_4h_prior_samples.npz"
+  output_path: "MyBenchMark/outputs/gen_data/exchange_rate_prior_samples.npz"
+  # 自定义外部生成函数（二选一：配置后优先使用）
+
+evaluation:
+  methods: [DS, PS, AS, MDD, ACD, SD, KD, CCD, ED, DTW, CFID, TSNE, DIST]
+  use_cuda: false
+  cuda_device: 0
+  ds_epochs: 15
+  as_epochs: 25
+  ps_epochs: 50
+  batch_size: 128
+  hidden_dim: null
+  lr: 0.001
+  acf_max_lag: 64
+  mdd_bins: 50
+  dtw_max_samples: 200
+  cfid_iters: 600
+  normalization: "log_minmax"
+  save_path: null
+  verbose_train: true
+
+visualization:
+  path: "MyBenchMark/outputs/visualization"
+  name: "benchmark"
+  sample: 1000
+  show: true
